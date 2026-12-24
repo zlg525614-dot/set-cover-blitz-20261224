@@ -1,0 +1,7 @@
+# Set Cover Blitz: Exact Bit-Parallel Solver
+
+![make.fun](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499.svg)
+![rank](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499/zlg525614-dot/set-cover-blitz-20261224/rank.svg)
+![reward](https://make.fun/badge/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499/zlg525614-dot/set-cover-blitz-20261224/reward.svg)
+
+A pure-Python exact Minimum Set Cover solver built for the [Set Cover Blitz](https://make.fun/bounty/u-bryanphan-set-cover-blitz-minimum-subsets-in-least-bce0e499) bounty. It encodes elements and subsets as Python integer bitmasks, applies exact fixed-point kernelization (forced subsets, single-pass incidence-intersection column dominance, row dominance, connected-component decomposition, and Edmonds blossom maximum matching for size-2 edge-cover components), and closes most instances via tight upper/lower bounds (max-coverage and MRV greedy with 2-for-1 local search, packing bounds, and steep-power exact integer water-filling dual ascent with free reduced-cost variable elimination). Remaining instances are solved exactly by an iterative-deepening bit-parallel DPLL search maintaining slack-clipped residual-size buckets, batch unit propagation, dynamic dominance elimination, zero-restart probe-triggered iterative reweighted greedy / 3-for-2 local search, and a compact Phase-II Dual Simplex LP safety net for extreme instances.
